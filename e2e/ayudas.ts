@@ -18,10 +18,14 @@ export async function leerEstado(pagina: Page): Promise<EstadoExpuesto> {
   });
 }
 
-/** Abre la visita en modo pruebas y espera a que la escena dibuje. */
+/**
+ * Abre la visita en modo pruebas y espera a que la escena dibuje. Por
+ * defecto en calidad baja: el WebGL por software va lento y estas pruebas
+ * miran el movimiento, no la imagen.
+ */
 export async function abrirVisita(
   pagina: Page,
-  ruta = '/?pruebas#visita',
+  ruta = '/?pruebas&calidad=baja#visita',
 ): Promise<void> {
   await pagina.goto(ruta);
   await pagina.waitForFunction(

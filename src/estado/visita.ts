@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { SALIDA } from '../datos/sala.ts';
+import type { NivelCalidad } from '../logica/calidad.ts';
 import type { Punto } from '../logica/geometria.ts';
 import type { Orientacion } from '../logica/movimiento.ts';
 
@@ -15,9 +16,12 @@ export interface EstadoVisita {
   readonly obraCercana: string | null;
   /** La escena ya ha dibujado su primer fotograma y escucha los controles. */
   readonly escenaLista: boolean;
+  /** Nivel de calidad actual (`logica/calidad.ts`). */
+  readonly calidad: NivelCalidad;
   colocar: (posicion: Punto, orientacion: Orientacion) => void;
   elegirObraCercana: (id: string | null) => void;
   marcarEscenaLista: () => void;
+  fijarCalidad: (calidad: NivelCalidad) => void;
   reiniciar: () => void;
 }
 
@@ -26,6 +30,7 @@ const INICIAL = {
   orientacion: { guinada: SALIDA.guinada, cabeceo: 0 },
   obraCercana: null,
   escenaLista: false,
+  calidad: 'media' as NivelCalidad, // se ajusta al entrar (`escena/Calidad.tsx`)
 };
 
 export const useVisita = create<EstadoVisita>()((set) => ({
@@ -38,6 +43,9 @@ export const useVisita = create<EstadoVisita>()((set) => ({
   },
   marcarEscenaLista: () => {
     set({ escenaLista: true });
+  },
+  fijarCalidad: (calidad) => {
+    set({ calidad });
   },
   reiniciar: () => {
     set(INICIAL);

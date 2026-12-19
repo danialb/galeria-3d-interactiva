@@ -1,13 +1,10 @@
 import ReactThreeTestRenderer from '@react-three/test-renderer';
-import { Texture } from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { OBRAS } from '../datos/obras.ts';
 import { ContenidoEscena } from './Escena.tsx';
 
-// Sin navegador no se pueden bajar imágenes: cada cuadro recibe una textura vacía.
-vi.mock('@react-three/drei', () => ({
-  useTexture: () => new Texture(),
-}));
+// Sin navegador no se puede bajar nada: cargadores falsos.
+vi.mock('./cargadores.ts', () => import('../pruebas/cargadores-falsos.ts'));
 
 describe('arranque de la escena completa', () => {
   it('cuelga las 8 obras, cada una con su lienzo, y enciende las luces', async () => {

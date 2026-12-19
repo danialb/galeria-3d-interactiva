@@ -40,6 +40,15 @@ demasiado pesados para el móvil. Las peanas, marcos, paredes y el tabique se
 hacen con geometría por código (sin recursos externos). Los modelos repetidos
 se dibujan con instancias (una sola descarga).
 
+**Descargados el 2026-12-19** (paso 11c, H9) con `yarn recursos:descargar` (API de Poly Haven, MD5 comprobado; originales en `recursos-originales/modelos/`, 4,9 MB) y convertidos con `yarn recursos:optimizar` (G21, G22): un `.glb` por modelo en `public/modelos/`, con 2 o 3 niveles de detalle, geometría meshopt y texturas KTX2 a 512 px (banco y planta) o 256 px (jarrón y lámpara).
+
+| Fichero               | Peso   | Triángulos por nivel   |
+| --------------------- | ------ | ---------------------- |
+| `modelos/banco.glb`   | 187 KB | 630 / 314              |
+| `modelos/planta.glb`  | 360 KB | 8.929 / 4.044 / 3.051  |
+| `modelos/jarron.glb`  | 163 KB | 10.296 / 3.088 / 1.230 |
+| `modelos/lampara.glb` | 107 KB | 5.602 / 1.607          |
+
 ## Texturas (Poly Haven, CC0)
 
 Mapas de color, relieve (normal) y rugosidad a 1k. Peso de los tres JPG juntos.
@@ -48,6 +57,8 @@ Mapas de color, relieve (normal) y rugosidad a 1k. Peso de los tres JPG juntos.
 | ------- | ---------------- | --------------- | ------- | ---------------------------------------- |
 | Suelo   | Wood Floor       | Dimitrios Savva | 3,8 MB  | https://polyhaven.com/a/wood_floor       |
 | Paredes | White Plaster 02 | Rob Tuytel      | 3,7 MB  | https://polyhaven.com/a/white_plaster_02 |
+
+Descargadas el 2026-12-19 (H9): color, relieve y «arm» a 1k (2,9 MB en `recursos-originales/texturas/`), publicadas a 512 px en KTX2 en `public/texturas/` (175 KB en total). La pared va sin mapa de color (G25).
 
 Sin mapa HDRI: la luz de entorno se genera por código (decisión G5). Se valoró
 `art_studio` (Oliksiy Yakovlyev, https://polyhaven.com/a/art_studio): 1,6 MB a 1k.
@@ -77,7 +88,7 @@ de la página del Met y quedan **por revisar** por el usuario.
 los 8 y la imagen `primaryImage` se bajó de `images.metmuseum.org` sin
 problemas. Originales en `recursos-originales/cuadros/` (30 MB, fuera de git);
 en `public/obras/`, JPEG a 512 px por el lado largo: 254 KB los 8.
-Están en `src/datos/obras.ts` y `src/datos/recursos.ts`.
+Están en `src/datos/obras.ts` y `src/datos/recursos.ts`. **En H9** (paso 11c) se añadieron en KTX2 a 512 px (417 KB los 8) y a 1024 px (1,27 MB) en `public/obras/`; los JPEG quedan para la lista HTML (G28).
 
 ## Sonidos
 

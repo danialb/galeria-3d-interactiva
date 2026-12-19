@@ -23,6 +23,8 @@ pruebas. Cada uno dice en qué paso del portfolio cae.
 
 **Hechos el 2026-12-19 (paso 11b):** H1 a H7, un commit cada uno (ver `git log`).
 
+**H9 hecho el 2026-12-19 (paso 11c, tarea 1):** `yarn recursos:descargar` y `yarn recursos:optimizar`; modelos reales con LOD, cuadros y texturas en KTX2 y calidad adaptable (G21 a G29). Pesos en [OBJETIVOS.md](OBJETIVOS.md).
+
 Para el paso 11b (sin sonido ni optimización avanzada), los modelos de H2 a H7
 son formas sencillas (cajas y cilindros) y los cuadros, imágenes a 512 px sin
 comprimir. Los modelos reales entran en H9.

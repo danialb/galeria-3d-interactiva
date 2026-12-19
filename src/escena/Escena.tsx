@@ -2,6 +2,7 @@ import { Canvas } from '@react-three/fiber';
 import { TecladoRaton } from '../controles/TecladoRaton.tsx';
 import { OBRAS_COLOCADAS } from '../datos/colocacion.ts';
 import { ALTURA_OJOS, SALIDA } from '../datos/sala.ts';
+import { Calidad } from './Calidad.tsx';
 import { Luces } from './Luces.tsx';
 import { Obra } from './Obra.tsx';
 import { Sala } from './Sala.tsx';
@@ -16,6 +17,7 @@ interface PropiedadesContenido {
 export function ContenidoEscena({ conEntorno = true }: PropiedadesContenido) {
   return (
     <>
+      <Calidad />
       <color attach='background' args={['#15130f']} />
       <Luces conEntorno={conEntorno} />
       <Sala

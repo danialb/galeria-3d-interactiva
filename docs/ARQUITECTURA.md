@@ -71,7 +71,7 @@ galeria-3d-interactiva/
 │   ├── modelos/           .glb ya optimizados (meshopt + KTX2), con sus LOD
 │   ├── obras/             cuadros en KTX2, a 512 y 1024 px
 │   ├── sonidos/           .ogg y .m4a recortados y normalizados
-│   └── basis/             transcodificador de KTX2, servido desde el propio sitio
+│   └── texturas/          suelo y paredes en KTX2 (el transcodificador lo empaqueta Vite, G23)
 ├── recursos-originales/   descargas sin tocar (fuera de git, se regeneran con el script)
 ├── scripts/
 │   ├── descargar-recursos.ts   baja los originales de RECURSOS.md
@@ -79,7 +79,7 @@ galeria-3d-interactiva/
 ├── src/
 │   ├── main.tsx           arranque
 │   ├── App.tsx            elige vista: inicio, visita u obras
-│   ├── datos/             obras.ts, sala.ts, recursos.ts (con licencias)
+│   ├── datos/             obras.ts, sala.ts, modelos.ts, recursos.ts (con licencias)
 │   ├── i18n/              es.ts (manda), en.ts y el tipo del diccionario
 │   ├── logica/            funciones puras: movimiento, colisiones, proximidad, calidad, webgl
 │   ├── estado/            almacén de Zustand

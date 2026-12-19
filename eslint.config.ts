@@ -9,7 +9,16 @@ import tseslint from 'typescript-eslint';
  * innecesarias (norma 4 de CLAUDE.md).
  */
 export default defineConfig(
-  globalIgnores(['dist', 'coverage', 'playwright-report', 'test-results']),
+  globalIgnores([
+    'dist',
+    'coverage',
+    'playwright-report',
+    'test-results',
+    // Herramientas descargadas (toktx) y código ajeno copiado a public/.
+    'herramientas',
+    'public',
+    'recursos-originales',
+  ]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,

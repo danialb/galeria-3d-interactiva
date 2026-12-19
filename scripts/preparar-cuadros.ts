@@ -6,7 +6,8 @@
  * en `src/datos/obras.ts`.
  *
  * Uso: `yarn recursos:cuadros` (Node 22 ejecuta TypeScript sin compilar).
- * El hito H9 (paso 11c) lo sustituirá por la versión en KTX2.
+ * Esos JPEG son para la lista HTML; la escena usa los KTX2 que hace
+ * `yarn recursos:optimizar` (H9, G28).
  */
 import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';

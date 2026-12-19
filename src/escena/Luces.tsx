@@ -3,11 +3,8 @@ import { useEffect, useState } from 'react';
 import { Object3D, PMREMGenerator } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ALTO_SALA, LAMPARAS } from '../datos/sala.ts';
-
-/** Tamaño del mapa de sombras (calidad media de docs/OBJETIVOS.md). */
-export const TAMANO_SOMBRAS = 1024;
-/** Cuántos focos proyectan sombra (máximo 2, docs/OBJETIVOS.md). */
-export const FOCOS_CON_SOMBRA = 2;
+import { useVisita } from '../estado/visita.ts';
+import { AJUSTES } from '../logica/calidad.ts';
 
 /**
  * Luz de entorno generada por código (decisión G5): una «habitación» de
@@ -39,10 +36,12 @@ interface PropiedadesFoco {
   readonly x: number;
   readonly z: number;
   readonly sombra: boolean;
+  /** Lado del mapa de sombras (según la calidad, docs/OBJETIVOS.md §4). */
+  readonly tamanoSombras: number;
 }
 
 /** Foco del techo que apunta al suelo, bajo una lámpara. */
-function Foco({ x, z, sombra }: PropiedadesFoco) {
+function Foco({ x, z, sombra, tamanoSombras }: PropiedadesFoco) {
   // El objetivo del foco tiene que estar en la escena para que se actualice.
   const [objetivo] = useState(() => {
     const punto = new Object3D();
@@ -64,7 +63,7 @@ function Foco({ x, z, sombra }: PropiedadesFoco) {
         decay={2}
         color='#fff1d6'
         castShadow={sombra}
-        shadow-mapSize={[TAMANO_SOMBRAS, TAMANO_SOMBRAS]}
+        shadow-mapSize={[tamanoSombras, tamanoSombras]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.02}
         shadow-camera-near={0.5}
@@ -87,16 +86,22 @@ interface PropiedadesLuces {
 }
 
 export function Luces({ conEntorno = true }: PropiedadesLuces) {
+  const { focosConSombra, tamanoSombras } = useVisita(
+    (estado) => AJUSTES[estado.calidad],
+  );
   return (
     <group name='luces'>
       {conEntorno && <Entorno />}
       <hemisphereLight args={['#fff8ec', '#4a3a2a', 0.35]} />
       {LAMPARAS.map((lampara, indice) => (
         <Foco
-          key={lampara.id}
+          // La clave cambia con la calidad: el foco se crea de nuevo con su
+          // mapa de sombras del tamaño nuevo (Three.js no lo redimensiona).
+          key={`${lampara.id}-${String(tamanoSombras)}`}
           x={lampara.centro.x}
           z={lampara.centro.z}
-          sombra={indice < FOCOS_CON_SOMBRA}
+          sombra={indice < focosConSombra}
+          tamanoSombras={tamanoSombras}
         />
       ))}
     </group>

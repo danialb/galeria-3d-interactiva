@@ -186,3 +186,11 @@ export const OBRAS: readonly Obra[] = [
     licencia: LICENCIA_MET,
   },
 ];
+
+/** Lados de los cuadros en KTX2 para la escena (docs/OBJETIVOS.md §4). */
+export type LadoCuadro = 512 | 1024;
+
+/** Ruta dentro de `public/` del cuadro en KTX2 (la escena 3D). */
+export function rutaCuadro(obra: Pick<Obra, 'id'>, lado: LadoCuadro): string {
+  return `obras/${obra.id}-${String(lado)}.ktx2`;
+}

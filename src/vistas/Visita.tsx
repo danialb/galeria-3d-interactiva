@@ -1,6 +1,7 @@
 import { useProgress } from '@react-three/drei';
 import { useEffect, useState } from 'react';
 import { Tactil } from '../controles/Tactil.tsx';
+import { liberarCargadores } from '../escena/cargadores.ts';
 import { Escena } from '../escena/Escena.tsx';
 import { useVisita } from '../estado/visita.ts';
 import { Ayuda } from '../interfaz/Ayuda.tsx';
@@ -20,6 +21,7 @@ export default function Visita() {
   useEffect(
     () => () => {
       useVisita.getState().reiniciar();
+      liberarCargadores();
     },
     [],
   );

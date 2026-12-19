@@ -34,10 +34,21 @@ test('portada → «Entrar» → barra de progreso → sala, sin errores en la c
   await expect(page.getByRole('progressbar')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Salir' })).toBeVisible();
 
-  // Se han bajado el trozo de la visita y los 8 cuadros.
+  // Se han bajado el trozo de la visita, los 8 cuadros a 512 px en KTX2,
+  // los modelos y el transcodificador de KTX2, todo desde el propio sitio.
   await page.waitForLoadState('networkidle');
   expect(descargas.some((d) => d.url.includes('Visita'))).toBe(true);
-  expect(descargas.filter((d) => d.url.includes('/obras/'))).toHaveLength(8);
+  expect(
+    descargas.filter((d) => /\/obras\/.*-512\.ktx2$/.test(d.url)),
+  ).toHaveLength(8);
+  expect(descargas.filter((d) => d.url.endsWith('.glb'))).toHaveLength(4);
+  expect(descargas.some((d) => d.url.includes('basis_transcoder'))).toBe(true);
+  expect(
+    descargas
+      // Los `blob:` y `data:` son del propio navegador (hilos de trabajo).
+      .filter((d) => d.url.startsWith('http'))
+      .every((d) => d.url.startsWith('http://localhost:4180/')),
+  ).toBe(true);
 
   // «Salir» vuelve a la portada.
   await page.getByRole('link', { name: 'Salir' }).click();

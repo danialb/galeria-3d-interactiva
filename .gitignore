@@ -12,3 +12,5 @@ recursos-originales/
 .claude/
 .DS_Store
 *.log
+# Herramientas del sistema descargadas (toktx, G7)
+herramientas/
