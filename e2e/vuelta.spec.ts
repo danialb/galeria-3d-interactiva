@@ -22,7 +22,7 @@ async function mantenerHasta(
   recorrido: Punto[],
 ): Promise<void> {
   await pagina.keyboard.down(tecla);
-  const limite = Date.now() + 40_000;
+  const limite = Date.now() + 80_000;
   try {
     for (;;) {
       const estado = await leerEstado(pagina);
@@ -47,7 +47,9 @@ async function mantenerHasta(
 test('vuelta completa por la U de la sala sin atravesar el tabique ni las paredes', async ({
   page,
 }) => {
-  test.setTimeout(180_000);
+  // Suele tardar 2 minutos en GitHub, pero sus máquinas a veces van un 50 %
+  // más lentas (G42).
+  test.setTimeout(300_000);
   const errores = vigilarErrores(page);
   await abrirVisita(page);
   const recorrido: Punto[] = [];

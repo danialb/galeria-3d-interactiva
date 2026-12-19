@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Museo virtual en el navegador con React Three Fiber",
   "author": "Daniel Gallego López",
+  "license": "MIT",
   "engines": {
     "node": ">=22.12"
   },

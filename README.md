@@ -39,6 +39,6 @@ este de la sala y lista de obras.
 
 ## Licencia
 
-Pendiente de decidir por el autor (recomendación: MIT para el código). Los
-recursos de terceros conservan la suya, anotada en
+El código, con licencia [MIT](LICENSE): se puede usar, copiar y cambiar citando
+al autor. Los recursos de terceros conservan la suya, anotada en
 [docs/RECURSOS.md](docs/RECURSOS.md).
