@@ -11,10 +11,13 @@ Proyecto personal de **Daniel Gallego López** para su portfolio
 
 **Primera versión en construcción** (paso 11b del portfolio).
 
+Controles: `W` `A` `S` `D` o flechas para andar, `Q` y `E` (o flechas laterales) para girar, clic en la sala y ratón para mirar. En el móvil, joystick a la izquierda y arrastrar a la derecha. Con `?pruebas` en la dirección, el estado queda en `window.galeria` para las pruebas (G13).
+
 ```bash
 yarn install
 yarn dev          # servidor de desarrollo
 yarn comprobar    # tipos, ESLint, formato, pruebas y compilación
+yarn test:e2e     # pruebas en Chrome (construye antes; puerto 4180)
 yarn build && yarn preview --host 0.0.0.0 --port 4173
 ```
 

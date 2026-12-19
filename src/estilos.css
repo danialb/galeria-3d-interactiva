@@ -31,3 +31,42 @@ body,
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.ayuda {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.55);
+  font-size: 0.875rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.ayuda p {
+  margin: 0;
+}
+
+kbd {
+  padding: 0 0.3em;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 0.25em;
+  font-family: inherit;
+}
+
+.ayuda-tactil {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .ayuda-escritorio {
+    display: none;
+  }
+
+  .ayuda-tactil {
+    display: block;
+  }
+}

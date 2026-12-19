@@ -1,8 +1,10 @@
 import { Canvas } from '@react-three/fiber';
+import { TecladoRaton } from '../controles/TecladoRaton.tsx';
 import { ALTURA_OJOS, SALIDA } from '../datos/sala.ts';
 import { Sala } from './Sala.tsx';
+import { Visitante } from './Visitante.tsx';
 
-/** Lienzo 3D a pantalla completa con la sala. */
+/** Lienzo 3D a pantalla completa con la sala y el visitante. */
 export function Escena() {
   return (
     <Canvas
@@ -19,6 +21,8 @@ export function Escena() {
       <ambientLight intensity={0.6} />
       <directionalLight position={[4, 8, 2]} intensity={1.2} />
       <Sala />
+      <Visitante />
+      <TecladoRaton />
     </Canvas>
   );
 }

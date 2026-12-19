@@ -215,7 +215,7 @@ export const LAMPARAS: readonly Lampara[] = [
 
 /** Punto de salida: esquina suroeste, mirando al este. */
 export const SALIDA: { readonly posicion: Punto; readonly guinada: number } = {
-  posicion: { x: -8, z: 3 },
+  posicion: { x: -8.5, z: 4.3 },
   /** Giro alrededor del eje vertical; -π/2 mira hacia +x (el este). */
   guinada: -Math.PI / 2,
 };
