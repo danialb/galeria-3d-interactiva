@@ -46,9 +46,26 @@ export function resumirFotogramas(
   return {
     media: validas.length / segundos,
     p5: lento > 0 ? 1 / lento : 0,
-    tirones: validas.filter((d) => d > 0.1).length,
+    tirones: validas.filter((d) => d > TIRON_S).length,
     segundos,
   };
+}
+
+/** Un fotograma que tarda más que esto (segundos) se nota como un tirón. */
+export const TIRON_S = 0.1;
+
+/** Los últimos tirones, para que la línea del panel no crezca sin fin. */
+const TIRONES_EN_PANEL = 12;
+
+/**
+ * «1 s, 14 s»: en qué segundo de la visita hubo cada tirón. Los del principio
+ * son de la carga; los demás, de andar por la sala.
+ */
+export function textoTirones(instantes: readonly number[]): string {
+  return instantes
+    .slice(-TIRONES_EN_PANEL)
+    .map((instante) => `${instante.toFixed(0)} s`)
+    .join(', ');
 }
 
 /** Bytes por píxel en la tarjeta gráfica según el formato (estimado). */

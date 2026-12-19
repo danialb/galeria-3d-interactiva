@@ -4,6 +4,7 @@ import {
   MAXIMO_FOTOGRAMAS,
   memoriaTextura,
   resumirFotogramas,
+  textoTirones,
 } from './medicion.ts';
 
 describe('resumen de fotogramas', () => {
@@ -59,6 +60,19 @@ describe('anotar fotogramas', () => {
     anotarFotograma(duraciones, 0.5, false);
     expect(duraciones).toHaveLength(MAXIMO_FOTOGRAMAS);
     expect(duraciones.at(-1)).toBe(0.5);
+  });
+});
+
+describe('texto de los tirones', () => {
+  it('dice en qué segundo fue cada uno', () => {
+    expect(textoTirones([0.6, 1.2, 14.4])).toBe('1 s, 1 s, 14 s');
+    expect(textoTirones([])).toBe('');
+  });
+
+  it('enseña solo los últimos doce', () => {
+    const muchos = Array.from({ length: 30 }, (_, i) => i);
+    expect(textoTirones(muchos).split(', ')).toHaveLength(12);
+    expect(textoTirones(muchos)).toMatch(/29 s$/);
   });
 });
 

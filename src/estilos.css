@@ -362,6 +362,8 @@ kbd {
   position: fixed;
   top: 4.5rem;
   left: 1rem;
+  box-sizing: border-box;
+  max-width: calc(100vw - 2rem);
   margin: 0;
   padding: 0.5rem 0.75rem;
   background: rgb(0 0 0 / 0.7);

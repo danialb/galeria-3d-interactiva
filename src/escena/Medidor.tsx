@@ -1,13 +1,19 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import { useVisita } from '../estado/visita.ts';
-import { anotarFotograma, resumirFotogramas } from '../logica/medicion.ts';
+import {
+  anotarFotograma,
+  resumirFotogramas,
+  TIRON_S,
+} from '../logica/medicion.ts';
 
 /** Datos que enseña el modo `?medir`. */
 export interface Medida {
   readonly media: number;
   readonly p5: number;
   readonly tirones: number;
+  /** Segundo de la visita en que ocurrió cada tirón. */
+  readonly instantesTirones: readonly number[];
   readonly segundos: number;
   readonly llamadas: number;
   readonly triangulos: number;
@@ -28,6 +34,7 @@ export function Medidor() {
   const duraciones = useRef<number[]>([]);
   const ultimo = useRef(0);
   const trasPausa = useRef(false);
+  const instantesTirones = useRef<number[]>([]);
 
   useEffect(() => {
     const alCambiar = () => {
@@ -43,8 +50,11 @@ export function Medidor() {
 
   useFrame((estado, delta) => {
     anotarFotograma(duraciones.current, delta, trasPausa.current);
-    trasPausa.current = false;
     const ahora = estado.clock.elapsedTime;
+    if (delta > TIRON_S && !trasPausa.current) {
+      instantesTirones.current.push(ahora);
+    }
+    trasPausa.current = false;
     if (ahora - ultimo.current < 1) {
       return;
     }
@@ -63,6 +73,8 @@ export function Medidor() {
         : null;
     useVisita.getState().fijarMedida({
       ...resumirFotogramas(duraciones.current.slice(desde)),
+      // Los mismos 60 s que el resumen.
+      instantesTirones: instantesTirones.current.filter((t) => ahora - t <= 60),
       llamadas: gl.info.render.calls,
       triangulos: gl.info.render.triangles,
       texturas: gl.info.memory.textures,
