@@ -18,10 +18,16 @@ export interface EstadoVisita {
   readonly escenaLista: boolean;
   /** Nivel de calidad actual (`logica/calidad.ts`). */
   readonly calidad: NivelCalidad;
+  /** El visitante ha pulsado «Activar sonido» (empieza apagado, G6). */
+  readonly sonidoActivado: boolean;
+  /** Los sonidos ya están en marcha (lo comprueban las pruebas e2e). */
+  readonly sonando: boolean;
   colocar: (posicion: Punto, orientacion: Orientacion) => void;
   elegirObraCercana: (id: string | null) => void;
   marcarEscenaLista: () => void;
   fijarCalidad: (calidad: NivelCalidad) => void;
+  alternarSonido: () => void;
+  marcarSonando: (sonando: boolean) => void;
   reiniciar: () => void;
 }
 
@@ -30,6 +36,8 @@ const INICIAL = {
   orientacion: { guinada: SALIDA.guinada, cabeceo: 0 },
   obraCercana: null,
   escenaLista: false,
+  sonidoActivado: false,
+  sonando: false,
   calidad: 'media' as NivelCalidad, // se ajusta al entrar (`escena/Calidad.tsx`)
 };
 
@@ -46,6 +54,12 @@ export const useVisita = create<EstadoVisita>()((set) => ({
   },
   fijarCalidad: (calidad) => {
     set({ calidad });
+  },
+  alternarSonido: () => {
+    set((estado) => ({ sonidoActivado: !estado.sonidoActivado }));
+  },
+  marcarSonando: (sonando) => {
+    set({ sonando });
   },
   reiniciar: () => {
     set(INICIAL);

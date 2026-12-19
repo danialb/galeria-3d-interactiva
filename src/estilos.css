@@ -246,6 +246,12 @@ kbd {
   color: #f3efe6;
 }
 
+.boton-sonido {
+  left: auto;
+  right: 1rem;
+  border: 0;
+}
+
 :is(.boton-principal, .boton-secundario, .boton-salir, a):focus-visible {
   outline: 3px solid #f0d48a;
   outline-offset: 2px;

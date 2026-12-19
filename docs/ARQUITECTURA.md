@@ -70,7 +70,6 @@ galeria-3d-interactiva/
 ├── public/
 │   ├── modelos/           .glb ya optimizados (meshopt + KTX2), con sus LOD
 │   ├── obras/             cuadros en KTX2, a 512 y 1024 px
-│   ├── sonidos/           .ogg y .m4a recortados y normalizados
 │   └── texturas/          suelo y paredes en KTX2 (el transcodificador lo empaqueta Vite, G23)
 ├── recursos-originales/   descargas sin tocar (fuera de git, se regeneran con el script)
 ├── scripts/

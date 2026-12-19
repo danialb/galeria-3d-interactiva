@@ -5,6 +5,7 @@ import { liberarCargadores } from '../escena/cargadores.ts';
 import { Escena } from '../escena/Escena.tsx';
 import { useVisita } from '../estado/visita.ts';
 import { Ayuda } from '../interfaz/Ayuda.tsx';
+import { BotonSonido } from '../interfaz/BotonSonido.tsx';
 import { BarraCarga } from '../interfaz/BarraCarga.tsx';
 import { FichaObra } from '../interfaz/FichaObra.tsx';
 import { SinWebGL } from './SinWebGL.tsx';
@@ -46,6 +47,7 @@ export default function Visita() {
       <a className='boton-salir' href='#inicio'>
         Salir
       </a>
+      <BotonSonido />
       {mostrarBarra && (
         <BarraCarga
           progreso={cargando ? progreso : escenaLista ? 100 : null}

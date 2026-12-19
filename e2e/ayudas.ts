@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 /** Lo que deja `window.galeria` en modo `?pruebas`. */
 export interface EstadoExpuesto {
@@ -31,6 +31,11 @@ export async function abrirVisita(
   await pagina.waitForFunction(
     () => window.galeria?.estado().escenaLista === true,
   );
+  // Que termine la carga de modelos y texturas (también su transcodificación,
+  // después de la red): mientras, la barra de progreso tapa los toques.
+  await expect(pagina.getByRole('progressbar')).toHaveCount(0, {
+    timeout: 45_000,
+  });
 }
 
 /** Mantiene pulsada una tecla durante `ms` milisegundos. */

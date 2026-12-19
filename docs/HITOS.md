@@ -28,3 +28,5 @@ pruebas. Cada uno dice en qué paso del portfolio cae.
 Para el paso 11b (sin sonido ni optimización avanzada), los modelos de H2 a H7
 son formas sencillas (cajas y cilindros) y los cuadros, imágenes a 512 px sin
 comprimir. Los modelos reales entran en H9.
+
+**H10 hecho el 2026-12-19 (paso 11c, tarea 2):** botón «Activar sonido» (empieza apagado), ambiente, música posicional y pasos generados por código (G30, G31). Prueba del botón en Vitest y en Chrome (`e2e/sonido.spec.ts`: el contexto de audio arranca al pulsar).

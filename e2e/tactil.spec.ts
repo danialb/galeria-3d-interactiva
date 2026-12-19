@@ -54,10 +54,14 @@ test('arrastrar a la derecha gira la mirada', async ({ page }) => {
   const antes = await leerEstado(page);
   const origen = { x: tamano.width * 0.75, y: tamano.height * 0.5 };
   await arrastrarDedo(page, origen, { x: origen.x - 100, y: origen.y }, 300);
-  const despues = await leerEstado(page);
   // El dedo hacia la izquierda gira la vista a la izquierda (guiñada mayor).
-  expect(despues.orientacion.guinada).toBeGreaterThan(
-    antes.orientacion.guinada + 0.1,
-  );
+  // Se espera al siguiente fotograma: con el WebGL por software y varias
+  // pruebas a la vez, el giro puede aplicarse un poco después del gesto.
+  await expect
+    .poll(async () => (await leerEstado(page)).orientacion.guinada, {
+      timeout: 10_000,
+    })
+    .toBeGreaterThan(antes.orientacion.guinada + 0.1);
+  const despues = await leerEstado(page);
   expect(despues.posicion).toEqual(antes.posicion);
 });

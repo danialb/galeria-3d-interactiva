@@ -92,6 +92,8 @@ Están en `src/datos/obras.ts` y `src/datos/recursos.ts`. **En H9** (paso 11c) s
 
 ## Sonidos
 
+**Decidido en H10 (2026-12-19, G30):** de momento no se usa ninguno de esta tabla. Los sonidos se generan por código (0 KB): Freesound pide cuenta y kenney.nl rechaza las descargas automáticas (403). La tabla queda como opción si el usuario quiere sonidos grabados.
+
 | Uso                                     | Recurso                                        | Autor              | Licencia | Duración | Enlace                                                         |
 | --------------------------------------- | ---------------------------------------------- | ------------------ | -------- | -------- | -------------------------------------------------------------- |
 | Ambiente de museo (no posicional, bajo) | Museum Ambience                                | gravity_proof      | CC0      | 3:29     | https://freesound.org/people/gravity_proof/sounds/569166/      |

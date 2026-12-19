@@ -227,3 +227,12 @@ export const OBSTACULOS: readonly Rectangulo[] = [
     rectanguloDesdeCentro(mueble.centro, mueble.ancho, mueble.fondo),
   ),
 ];
+
+/**
+ * Fuente de la música posicional: el fondo este de la sala, donde termina la
+ * U. Se oye más fuerte al acercarse y del lado en que está.
+ */
+export const FUENTE_MUSICA: {
+  readonly centro: Punto;
+  readonly altura: number;
+} = { centro: { x: 8.5, z: 0 }, altura: 1.6 };

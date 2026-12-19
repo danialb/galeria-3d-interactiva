@@ -38,7 +38,8 @@ test('andar con el teclado mueve al visitante sin salir de la sala', async ({
 test('las flechas laterales giran la mirada', async ({ page }) => {
   await abrirVisita(page);
   const antes = await leerEstado(page);
-  await mantenerTecla(page, 'ArrowLeft', 800);
+  // 2 s: con el WebGL por software puede pasar casi 1 s entre fotogramas.
+  await mantenerTecla(page, 'ArrowLeft', 2000);
   const despues = await leerEstado(page);
   expect(despues.orientacion.guinada).not.toBeCloseTo(
     antes.orientacion.guinada,

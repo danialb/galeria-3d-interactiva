@@ -8,6 +8,7 @@ import {
   PAREDES,
   RADIO_VISITANTE,
   SALIDA,
+  FUENTE_MUSICA,
 } from './sala.ts';
 import type { Punto, Rectangulo } from '../logica/geometria.ts';
 
@@ -49,6 +50,13 @@ describe('plano de la sala', () => {
       for (const pared of PAREDES) {
         expect(chocaCirculo(mueble.centro, 0.1, pared.rect)).toBe(false);
       }
+    }
+  });
+
+  it('pone la fuente de música dentro de la sala, lejos de las paredes', () => {
+    expect(dentroDeLaSala(FUENTE_MUSICA.centro, 1)).toBe(true);
+    for (const obstaculo of OBSTACULOS) {
+      expect(chocaCirculo(FUENTE_MUSICA.centro, 0.5, obstaculo)).toBe(false);
     }
   });
 
