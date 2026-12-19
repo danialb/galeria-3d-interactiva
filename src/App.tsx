@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { useTextos } from './i18n/idioma.ts';
 import { BarraCarga } from './interfaz/BarraCarga.tsx';
 import { comprobarWebGLDelNavegador } from './logica/webgl.ts';
 import { vistaDesdeAncla, type Vista } from './logica/vistas.ts';
@@ -30,6 +31,7 @@ function useVista(): Vista {
 /** Elige la vista según el ancla de la dirección (G11). */
 export function App() {
   const vista = useVista();
+  const textos = useTextos();
 
   if (vista === 'obras') {
     return <ListaObras />;
@@ -41,9 +43,7 @@ export function App() {
     }
     return (
       <Suspense
-        fallback={
-          <BarraCarga progreso={null} texto='Descargando el motor 3D…' />
-        }
+        fallback={<BarraCarga progreso={null} texto={textos.carga.motor} />}
       >
         <Visita />
       </Suspense>

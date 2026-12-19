@@ -8,6 +8,7 @@ import { Ayuda } from '../interfaz/Ayuda.tsx';
 import { BotonSonido } from '../interfaz/BotonSonido.tsx';
 import { BarraCarga } from '../interfaz/BarraCarga.tsx';
 import { FichaObra } from '../interfaz/FichaObra.tsx';
+import { useTextos } from '../i18n/idioma.ts';
 import { SinWebGL } from './SinWebGL.tsx';
 
 /**
@@ -18,6 +19,7 @@ export default function Visita() {
   const { active: cargando, progress: progreso } = useProgress();
   const escenaLista = useVisita((estado) => estado.escenaLista);
   const [contextoPerdido, setContextoPerdido] = useState(false);
+  const textos = useTextos();
 
   useEffect(
     () => () => {
@@ -35,7 +37,7 @@ export default function Visita() {
 
   return (
     <main className='visita'>
-      <h1 className='solo-lectores'>Galería 3D interactiva: visita</h1>
+      <h1 className='solo-lectores'>{textos.visita.titulo}</h1>
       <Escena
         onContextoPerdido={() => {
           setContextoPerdido(true);
@@ -45,13 +47,13 @@ export default function Visita() {
       <FichaObra />
       <Ayuda />
       <a className='boton-salir' href='#inicio'>
-        Salir
+        {textos.visita.salir}
       </a>
       <BotonSonido />
       {mostrarBarra && (
         <BarraCarga
           progreso={cargando ? progreso : escenaLista ? 100 : null}
-          texto='Preparando la sala…'
+          texto={textos.carga.sala}
         />
       )}
     </main>

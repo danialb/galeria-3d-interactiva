@@ -1,3 +1,4 @@
+import { useTextos } from '../i18n/idioma.ts';
 import { useVisita } from '../estado/visita.ts';
 
 /**
@@ -6,6 +7,7 @@ import { useVisita } from '../estado/visita.ts';
  */
 export function BotonSonido() {
   const activado = useVisita((estado) => estado.sonidoActivado);
+  const textos = useTextos().visita;
   return (
     <button
       type='button'
@@ -15,7 +17,7 @@ export function BotonSonido() {
         useVisita.getState().alternarSonido();
       }}
     >
-      {activado ? 'Silenciar' : 'Activar sonido'}
+      {activado ? textos.silenciar : textos.activarSonido}
     </button>
   );
 }

@@ -30,3 +30,5 @@ son formas sencillas (cajas y cilindros) y los cuadros, imágenes a 512 px sin
 comprimir. Los modelos reales entran en H9.
 
 **H10 hecho el 2026-12-19 (paso 11c, tarea 2):** botón «Activar sonido» (empieza apagado), ambiente, música posicional y pasos generados por código (G30, G31). Prueba del botón en Vitest y en Chrome (`e2e/sonido.spec.ts`: el contexto de audio arranca al pulsar).
+
+**H11 hecho el 2026-12-19 (paso 11c, tarea 3):** español e inglés (G33, G34). Prueba de claves iguales (`src/i18n/diccionarios.test.ts`) y e2e en inglés (`e2e/idiomas.spec.ts`); el resto de e2e van en español.

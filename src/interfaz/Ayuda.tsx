@@ -1,14 +1,12 @@
+import { useTextos } from '../i18n/idioma.ts';
+
 /** Recordatorio de los controles, en HTML encima del lienzo. */
 export function Ayuda() {
+  const textos = useTextos().visita;
   return (
-    <aside className='ayuda' aria-label='Controles'>
-      <p className='ayuda-escritorio'>
-        <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> o flechas para andar
-        · clic en la sala y ratón para mirar · <kbd>Esc</kbd> suelta el ratón
-      </p>
-      <p className='ayuda-tactil'>
-        Joystick a la izquierda para andar · arrastra a la derecha para mirar
-      </p>
+    <aside className='ayuda' aria-label={textos.controles}>
+      <p className='ayuda-escritorio'>{textos.ayudaEscritorio}</p>
+      <p className='ayuda-tactil'>{textos.ayudaTactil}</p>
     </aside>
   );
 }

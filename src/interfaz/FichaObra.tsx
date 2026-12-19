@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { buscarObra } from '../datos/colocacion.ts';
+import { useIdioma, useTextos } from '../i18n/idioma.ts';
 import { useVisita } from '../estado/visita.ts';
 
 /**
@@ -9,6 +10,8 @@ import { useVisita } from '../estado/visita.ts';
  */
 export function FichaObra() {
   const obraCercana = useVisita((estado) => estado.obraCercana);
+  const idioma = useIdioma((estado) => estado.idioma);
+  const textos = useTextos().ficha;
   const [cerrada, setCerrada] = useState<string | null>(null);
   const obra = obraCercana === cerrada ? undefined : buscarObra(obraCercana);
 
@@ -31,21 +34,21 @@ export function FichaObra() {
     <div className='ficha-zona' aria-live='polite'>
       {obra && (
         <article className='ficha' aria-labelledby='ficha-titulo'>
-          <h2 id='ficha-titulo'>{obra.titulo.es}</h2>
+          <h2 id='ficha-titulo'>{obra.titulo[idioma]}</h2>
           <p className='ficha-autor'>
-            {obra.autor} · {obra.fecha.es}
+            {obra.autor} · {obra.fecha[idioma]}
           </p>
-          <p>{obra.texto.es}</p>
+          <p>{obra.texto[idioma]}</p>
           <p className='ficha-licencia'>
             {obra.licencia}.{' '}
             <a href={obra.enlace} target='_blank' rel='noreferrer'>
-              Ver en el Met
+              {textos.verEnElMet}
             </a>
           </p>
           <button
             type='button'
             className='ficha-cerrar'
-            aria-label='Cerrar la ficha'
+            aria-label={textos.cerrar}
             onClick={() => {
               setCerrada(obra.id);
             }}

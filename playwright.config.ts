@@ -32,6 +32,9 @@ export default defineConfig({
     baseURL: `http://localhost:${PUERTO}`,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    // La galería elige el idioma del navegador: las pruebas van en español
+    // y la de idiomas pide el inglés con ?lang=en.
+    locale: 'es-ES',
   },
   projects: [
     {
