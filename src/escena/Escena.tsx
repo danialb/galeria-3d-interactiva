@@ -3,6 +3,7 @@ import { TecladoRaton } from '../controles/TecladoRaton.tsx';
 import { OBRAS_COLOCADAS } from '../datos/colocacion.ts';
 import { ALTURA_OJOS, SALIDA } from '../datos/sala.ts';
 import { Sonido } from '../sonido/Sonido.tsx';
+import { hayQueMedir, Medidor } from './Medidor.tsx';
 import { Calidad } from './Calidad.tsx';
 import { Luces } from './Luces.tsx';
 import { Obra } from './Obra.tsx';
@@ -30,6 +31,7 @@ export function ContenidoEscena({ conEntorno = true }: PropiedadesContenido) {
       <Visitante />
       <TecladoRaton />
       <Sonido />
+      {hayQueMedir(window.location.search) && <Medidor />}
     </>
   );
 }

@@ -6,6 +6,7 @@ import { Escena } from '../escena/Escena.tsx';
 import { useVisita } from '../estado/visita.ts';
 import { Ayuda } from '../interfaz/Ayuda.tsx';
 import { BotonSonido } from '../interfaz/BotonSonido.tsx';
+import { PanelMedida } from '../interfaz/PanelMedida.tsx';
 import { BarraCarga } from '../interfaz/BarraCarga.tsx';
 import { FichaObra } from '../interfaz/FichaObra.tsx';
 import { useTextos } from '../i18n/idioma.ts';
@@ -50,6 +51,7 @@ export default function Visita() {
         {textos.visita.salir}
       </a>
       <BotonSonido />
+      <PanelMedida />
       {mostrarBarra && (
         <BarraCarga
           progreso={cargando ? progreso : escenaLista ? 100 : null}

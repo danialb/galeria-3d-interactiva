@@ -34,3 +34,5 @@ comprimir. Los modelos reales entran en H9.
 **H11 hecho el 2026-12-19 (paso 11c, tarea 3):** español e inglés (G33, G34). Prueba de claves iguales (`src/i18n/diccionarios.test.ts`) y e2e en inglés (`e2e/idiomas.spec.ts`); el resto de e2e van en español.
 
 **H8 hecho el 2026-12-19 (paso 11c, tarea 4):** lista `#obras` revisada con axe sin fallos graves, en español e inglés, y recorrida con el tabulador (`e2e/accesibilidad.spec.ts`, G35).
+
+**H12 hecho el 2026-12-19 (paso 11c, tarea 6), salvo los FPS:** modo `?medir` (panel con FPS, p5, tirones, llamadas, triángulos y memoria) y `MEDIR=1 yarn test:e2e:rapido medir` (peso y tiempo con la red limitada). Tabla en [OBJETIVOS.md](OBJETIVOS.md); los FPS los mide el usuario en su móvil. **H13 preparado** (`.github/workflows/comprobar.yml`, G36): falta el repositorio en GitHub.

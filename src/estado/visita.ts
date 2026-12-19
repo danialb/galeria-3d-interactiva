@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { SALIDA } from '../datos/sala.ts';
+import type { Medida } from '../escena/Medidor.tsx';
 import type { NivelCalidad } from '../logica/calidad.ts';
 import type { Punto } from '../logica/geometria.ts';
 import type { Orientacion } from '../logica/movimiento.ts';
@@ -22,12 +23,15 @@ export interface EstadoVisita {
   readonly sonidoActivado: boolean;
   /** Los sonidos ya están en marcha (lo comprueban las pruebas e2e). */
   readonly sonando: boolean;
+  /** Modo `?medir`: última medida (cada segundo). */
+  readonly medida: Medida | null;
   colocar: (posicion: Punto, orientacion: Orientacion) => void;
   elegirObraCercana: (id: string | null) => void;
   marcarEscenaLista: () => void;
   fijarCalidad: (calidad: NivelCalidad) => void;
   alternarSonido: () => void;
   marcarSonando: (sonando: boolean) => void;
+  fijarMedida: (medida: Medida) => void;
   reiniciar: () => void;
 }
 
@@ -38,6 +42,7 @@ const INICIAL = {
   escenaLista: false,
   sonidoActivado: false,
   sonando: false,
+  medida: null as Medida | null, // solo con ?medir
   calidad: 'media' as NivelCalidad, // se ajusta al entrar (`escena/Calidad.tsx`)
 };
 
@@ -57,6 +62,9 @@ export const useVisita = create<EstadoVisita>()((set) => ({
   },
   alternarSonido: () => {
     set((estado) => ({ sonidoActivado: !estado.sonidoActivado }));
+  },
+  fijarMedida: (medida) => {
+    set({ medida });
   },
   marcarSonando: (sonando) => {
     set({ sonando });

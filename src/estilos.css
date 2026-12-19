@@ -356,3 +356,17 @@ kbd {
   margin-bottom: 1rem;
   font-size: 0.95rem;
 }
+
+/* Modo ?medir (docs/OBJETIVOS.md). */
+.panel-medida {
+  position: fixed;
+  top: 4.5rem;
+  left: 1rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: rgb(0 0 0 / 0.7);
+  color: #f3efe6;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  user-select: text;
+}
