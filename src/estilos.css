@@ -348,7 +348,10 @@ kbd {
   }
 }
 
+/* Un <button> trae fondo claro del navegador: se quita para el contraste. */
 .selector-idioma {
+  background: transparent;
+  cursor: pointer;
   align-self: flex-end;
   margin-bottom: 1rem;
   font-size: 0.95rem;

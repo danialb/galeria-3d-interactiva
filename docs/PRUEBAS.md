@@ -79,6 +79,7 @@ que el portfolio.
 | `e2e/sonido.spec.ts` (paso 11c)                                                                         | Al pulsar «Activar sonido» arranca el audio; al silenciar, se para; sin errores                         |
 | `src/logica/idioma.test.ts`, `i18n/diccionarios.test.ts`, `interfaz/SelectorIdioma.test.tsx` (paso 11c) | Idioma inicial; mismas claves y nada sin traducir; el botón cambia textos y `lang`                      |
 | `e2e/idiomas.spec.ts` (paso 11c)                                                                        | Portada, visita y lista en inglés; el idioma elegido se recuerda                                        |
+| `e2e/accesibilidad.spec.ts` (paso 11c)                                                                  | axe sin fallos graves en la lista (es y en) y la portada; tabulador en orden por la lista               |
 | `src/logica/webgl.test.ts`, `vistas.test.ts`                                                            | Sin WebGL 2, error al crear el contexto; vistas por ancla; porcentaje                                   |
 | `src/datos/sala.test.ts`, `obras.test.ts`                                                               | Plano coherente; obras completas; cada fichero de `public/` con su licencia                             |
 | `src/escena/Sala.test.tsx`, `Luces.test.tsx`, `Escena.test.tsx`                                         | **Arranque** con el renderizador de Fiber: sala, 8 obras, focos y sombras                               |

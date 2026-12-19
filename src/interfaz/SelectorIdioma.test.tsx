@@ -14,9 +14,7 @@ describe('cambio de idioma', () => {
     expect(
       screen.getByRole('heading', { name: 'Galería 3D interactiva' }),
     ).toBeTruthy();
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Ver la galería en inglés' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: /^English/ }));
     expect(
       screen.getByRole('heading', { name: 'Interactive 3D gallery' }),
     ).toBeTruthy();
@@ -24,9 +22,7 @@ describe('cambio de idioma', () => {
       screen.getByRole('button', { name: 'Enter the gallery' }),
     ).toBeTruthy();
     expect(document.documentElement.lang).toBe('en');
-    fireEvent.click(
-      screen.getByRole('button', { name: 'View the gallery in Spanish' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: /^Español/ }));
     expect(document.documentElement.lang).toBe('es');
   });
 });

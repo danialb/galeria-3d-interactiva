@@ -33,9 +33,7 @@ test('en inglés: portada, visita, ficha de una obra y lista', async ({
   ).toBeVisible();
 
   // El idioma elegido se recuerda al volver sin ?lang.
-  await page
-    .getByRole('button', { name: 'View the gallery in Spanish' })
-    .click();
+  await page.getByRole('button', { name: /^Español/ }).click();
   await page.goto('/#obras');
   await expect(
     page.getByRole('heading', { name: 'Obras de la galería' }),

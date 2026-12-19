@@ -10,13 +10,13 @@ export function SelectorIdioma() {
     <button
       type='button'
       className='boton-secundario selector-idioma'
-      lang={otro}
-      aria-label={textos.idioma.cambiarEtiqueta}
       onClick={() => {
         useIdioma.getState().cambiar(otro);
       }}
     >
-      {textos.idioma.cambiar}
+      {/* El nombre accesible empieza por el texto visible (WCAG 2.5.3). */}
+      <span lang={otro}>{textos.idioma.cambiar}</span>
+      <span className='solo-lectores'>: {textos.idioma.cambiarEtiqueta}</span>
     </button>
   );
 }

@@ -3,8 +3,8 @@ import { SelectorIdioma } from '../interfaz/SelectorIdioma.tsx';
 import { OBRAS } from '../datos/obras.ts';
 
 /**
- * Las obras en HTML, para quien no puede o no quiere usar el 3D. Versión
- * sencilla del paso 11b; la revisión de accesibilidad con axe es el hito H8.
+ * Las obras en HTML, para quien no puede o no quiere usar el 3D. Revisada
+ * con axe y el tabulador en el hito H8 (`e2e/accesibilidad.spec.ts`).
  */
 export function ListaObras() {
   const idioma = useIdioma((estado) => estado.idioma);
