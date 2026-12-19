@@ -1,0 +1,28 @@
+# Galería 3D interactiva
+
+Museo virtual en el navegador: recorrido en primera persona, luces y sombras en
+tiempo real, sonido posicional y obras que muestran su información al acercarse.
+Pensado para ir fluido también en el móvil.
+
+Proyecto personal de **Daniel Gallego López** para su portfolio
+([danielgallego.dev](https://danielgallego.dev)).
+
+## Estado
+
+**Diseño** (paso 11a del portfolio). Todavía no hay código de la aplicación.
+
+| Documento                                    | Qué cuenta                                        |
+| -------------------------------------------- | ------------------------------------------------- |
+| [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Cómo se organiza la aplicación y sus carpetas     |
+| [docs/LIBRERIAS.md](docs/LIBRERIAS.md)       | Cada librería, su versión y por qué               |
+| [docs/PRUEBAS.md](docs/PRUEBAS.md)           | Plan de pruebas                                   |
+| [docs/HITOS.md](docs/HITOS.md)               | Hitos pequeños, uno por commit                    |
+| [docs/RECURSOS.md](docs/RECURSOS.md)         | Modelos, texturas, cuadros y sonidos con licencia |
+| [docs/OBJETIVOS.md](docs/OBJETIVOS.md)       | Objetivos medibles en móvil                       |
+| [docs/DECISIONES.md](docs/DECISIONES.md)     | Decisiones tomadas y su motivo                    |
+
+## Licencia
+
+Pendiente de decidir por el autor (recomendación: MIT para el código). Los
+recursos de terceros conservan la suya, anotada en
+[docs/RECURSOS.md](docs/RECURSOS.md).
