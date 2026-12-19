@@ -1,0 +1,46 @@
+# Integración continua (hito H13, docs/PRUEBAS.md §4): las mismas
+# comprobaciones que antes de cada commit y las pruebas en Chrome.
+# Funcionará cuando exista el repositorio en GitHub (lo crea el usuario).
+name: Comprobar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Bajar el código
+        uses: actions/checkout@v4
+
+      - name: Node 22 con la caché de Yarn
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Instalar dependencias
+        run: yarn install --frozen-lockfile
+
+      - name: Tipos, ESLint, formato, Vitest y build
+        run: yarn comprobar
+
+      # Los recursos de public/ ya están en git: no hace falta toktx.
+      # El Chrome de las máquinas de GitHub está en /usr/bin/google-chrome,
+      # el mismo camino que usa playwright.config.ts.
+      - name: Pruebas en Chrome (WebGL por software)
+        run: yarn test:e2e:rapido
+
+      - name: Guardar el informe si fallan
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-playwright
+          path: test-results/
+          retention-days: 7
