@@ -14,7 +14,7 @@ Proyecto personal de **Daniel Gallego López** para su portfolio
 ```bash
 yarn install
 yarn dev          # servidor de desarrollo
-yarn check        # tipos, ESLint, formato, pruebas y compilación
+yarn comprobar    # tipos, ESLint, formato, pruebas y compilación
 yarn build && yarn preview --host 0.0.0.0 --port 4173
 ```
 

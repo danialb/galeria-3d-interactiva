@@ -6,7 +6,7 @@ pruebas. Cada uno dice en qué paso del portfolio cae.
 | Hito | Paso | Qué se hace                                                                                          | Terminado cuando                                                        |
 | ---- | ---- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | H0   | 11a  | Diseño: este `docs/`, recursos con licencia, objetivos y `CLAUDE.md`                                 | El usuario lo revisa                                                    |
-| H1   | 11b  | Esqueleto: Vite + React + TypeScript estricto, ESLint, Prettier, Vitest, Husky, commitlint           | `yarn check` en verde con una prueba vacía                              |
+| H1   | 11b  | Esqueleto: Vite + React + TypeScript estricto, ESLint, Prettier, Vitest, Husky, commitlint           | `yarn comprobar` en verde con una prueba vacía                          |
 | H2   | 11b  | Sala sin texturas desde `datos/sala.ts`: suelo, paredes, tabique y huecos de las obras               | Se ve en Chrome; prueba de arranque con el renderizador de Fiber        |
 | H3   | 11b  | Visitante con teclado y ratón (bloqueo del puntero) y colisiones                                     | Pruebas de `movimiento` y `colisiones`; no se atraviesan paredes        |
 | H4   | 11b  | Controles táctiles: joystick a la izquierda, arrastrar para mirar a la derecha                       | Prueba con móvil simulado                                               |

@@ -20,7 +20,7 @@
     "test:cobertura": "vitest run --coverage",
     "test:e2e": "yarn build && playwright test",
     "test:e2e:rapido": "playwright test",
-    "check": "yarn typecheck && yarn lint && yarn format:check && yarn test && yarn build",
+    "comprobar": "yarn typecheck && yarn lint && yarn format:check && yarn test && yarn build",
     "prepare": "husky"
   },
   "lint-staged": {
