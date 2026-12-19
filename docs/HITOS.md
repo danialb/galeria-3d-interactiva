@@ -1,0 +1,26 @@
+# Hitos pequeños
+
+Un hito = un commit (o pocos), que deja el proyecto funcionando y con sus
+pruebas. Cada uno dice en qué paso del portfolio cae.
+
+| Hito | Paso | Qué se hace                                                                                          | Terminado cuando                                                        |
+| ---- | ---- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| H0   | 11a  | Diseño: este `docs/`, recursos con licencia, objetivos y `CLAUDE.md`                                 | El usuario lo revisa                                                    |
+| H1   | 11b  | Esqueleto: Vite + React + TypeScript estricto, ESLint, Prettier, Vitest, Husky, commitlint           | `yarn check` en verde con una prueba vacía                              |
+| H2   | 11b  | Sala sin texturas desde `datos/sala.ts`: suelo, paredes, tabique y huecos de las obras               | Se ve en Chrome; prueba de arranque con el renderizador de Fiber        |
+| H3   | 11b  | Visitante con teclado y ratón (bloqueo del puntero) y colisiones                                     | Pruebas de `movimiento` y `colisiones`; no se atraviesan paredes        |
+| H4   | 11b  | Controles táctiles: joystick a la izquierda, arrastrar para mirar a la derecha                       | Prueba con móvil simulado                                               |
+| H5   | 11b  | Luces y sombras en tiempo real (entorno generado + 2 focos con sombra)                               | Captura revisada                                                        |
+| H6   | 11b  | Obras con su imagen y ficha al acercarse                                                             | Prueba de `proximidad` y de la ficha                                    |
+| H7   | 11b  | Portada, carga diferida con barra de progreso y mensaje sin WebGL                                    | Pruebas de arranque y «sin WebGL» en Playwright; sin errores en consola |
+| H8   | 11c  | Lista de obras accesible (`#obras`)                                                                  | axe sin fallos graves                                                   |
+| H9   | 11c  | Recursos: script de descarga y optimización (LOD, meshopt, KTX2), modelos reales y calidad adaptable | Peso dentro de [OBJETIVOS.md](OBJETIVOS.md), medido antes y después     |
+| H10  | 11c  | Sonido: ambiente, música posicional y pasos, apagado hasta que se active                             | Prueba del botón; se oye al pulsar                                      |
+| H11  | 11c  | Español e inglés                                                                                     | Prueba de claves iguales; e2e en los dos idiomas                        |
+| H12  | 11c  | Medir memoria, peso y fotogramas (`?medir`), antes y después                                         | Tabla rellena en [OBJETIVOS.md](OBJETIVOS.md)                           |
+| H13  | 11c  | Integración continua en GitHub                                                                       | En verde (necesita el repositorio en GitHub)                            |
+| H14  | 11d  | Publicar gratis y enlazar desde el portfolio (ficha con `status` y demo reales)                      | Lo decide y publica el usuario                                          |
+
+Para el paso 11b (sin sonido ni optimización avanzada), los modelos de H2 a H7
+son formas sencillas (cajas y cilindros) y los cuadros, imágenes a 512 px sin
+comprimir. Los modelos reales entran en H9.
