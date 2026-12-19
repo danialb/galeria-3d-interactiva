@@ -1,17 +1,59 @@
-import { Tactil } from './controles/Tactil.tsx';
-import { Escena } from './escena/Escena.tsx';
-import { FichaObra } from './interfaz/FichaObra.tsx';
-import { Ayuda } from './interfaz/Ayuda.tsx';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { BarraCarga } from './interfaz/BarraCarga.tsx';
+import { comprobarWebGLDelNavegador } from './logica/webgl.ts';
+import { vistaDesdeAncla, type Vista } from './logica/vistas.ts';
+import { Inicio } from './vistas/Inicio.tsx';
+import { ListaObras } from './vistas/ListaObras.tsx';
+import { SinWebGL } from './vistas/SinWebGL.tsx';
+
+// Carga diferida: Three.js, Fiber, drei y la escena forman un trozo aparte
+// que se descarga solo al entrar en la visita.
+const Visita = lazy(() => import('./vistas/Visita.tsx'));
+
+function useVista(): Vista {
+  const [vista, setVista] = useState(() =>
+    vistaDesdeAncla(window.location.hash),
+  );
+  useEffect(() => {
+    const alCambiar = () => {
+      setVista(vistaDesdeAncla(window.location.hash));
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', alCambiar);
+    return () => {
+      window.removeEventListener('hashchange', alCambiar);
+    };
+  }, []);
+  return vista;
+}
 
 /** Elige la vista según el ancla de la dirección (G11). */
 export function App() {
+  const vista = useVista();
+
+  if (vista === 'obras') {
+    return <ListaObras />;
+  }
+  if (vista === 'visita') {
+    // Se comprueba WebGL antes de descargar nada de la escena.
+    if (comprobarWebGLDelNavegador() === 'sin-webgl') {
+      return <SinWebGL />;
+    }
+    return (
+      <Suspense
+        fallback={
+          <BarraCarga progreso={null} texto='Descargando el motor 3D…' />
+        }
+      >
+        <Visita />
+      </Suspense>
+    );
+  }
   return (
-    <main className='visita'>
-      <h1 className='solo-lectores'>Galería 3D interactiva</h1>
-      <Escena />
-      <Tactil />
-      <FichaObra />
-      <Ayuda />
-    </main>
+    <Inicio
+      onEntrar={() => {
+        window.location.hash = 'visita';
+      }}
+    />
   );
 }

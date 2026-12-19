@@ -31,6 +31,12 @@ yarn build && yarn preview --host 0.0.0.0 --port 4173
 | [docs/OBJETIVOS.md](docs/OBJETIVOS.md)       | Objetivos medibles en móvil                       |
 | [docs/DECISIONES.md](docs/DECISIONES.md)     | Decisiones tomadas y su motivo                    |
 
+## Capturas
+
+Revisadas a mano el 2026-12-19 (Chrome sin pantalla, WebGL por software), en
+[`docs/capturas/`](docs/capturas/): portada, visita, ficha de una obra, fondo
+este de la sala y lista de obras.
+
 ## Licencia
 
 Pendiente de decidir por el autor (recomendación: MIT para el código). Los

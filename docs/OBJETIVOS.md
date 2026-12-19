@@ -73,8 +73,9 @@ de 2 s cae de 28 FPS y sube si pasa de 55 FPS durante 5 s.
 
 ## Resultados
 
-Se rellenan en los hitos H9 y H12 (paso 11c).
+Se rellenan en los hitos H9 y H12 (paso 11c). La primera fila es la referencia del paso 11b,
+antes de añadir modelos y texturas (tamaños con gzip de `yarn build` y de los ficheros de `public/`).
 
-| Fecha | Dispositivo y red | Portada | Código 3D | Para andar | Total | FPS media / p5 | Memoria texturas | Notas |
-| ----- | ----------------- | ------- | --------- | ---------- | ----- | -------------- | ---------------- | ----- |
-|       |                   |         |           |            |       |                |                  |       |
+| Fecha      | Dispositivo y red                       | Portada                              | Código 3D | Para andar                               | Total     | FPS media / p5                               | Memoria texturas                                       | Notas                                                         |
+| ---------- | --------------------------------------- | ------------------------------------ | --------- | ---------------------------------------- | --------- | -------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------- |
+| 2026-12-19 | `yarn build`, sin red (máquina virtual) | 76 KB (JS 74,3 + CSS 1,4 + HTML 0,4) | 247 KB    | ≈ 0,5 MB (código 3D + 8 cuadros, 254 KB) | ≈ 0,58 MB | — (sin tarjeta gráfica; los mide el usuario) | 8 cuadros de 512 px ≈ 9 MB sin comprimir (con mipmaps) | Paso 11b: formas sencillas, sin modelos ni texturas ni sonido |

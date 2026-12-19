@@ -21,7 +21,7 @@ export async function leerEstado(pagina: Page): Promise<EstadoExpuesto> {
 /** Abre la visita en modo pruebas y espera a que la escena dibuje. */
 export async function abrirVisita(
   pagina: Page,
-  ruta = '/?pruebas',
+  ruta = '/?pruebas#visita',
 ): Promise<void> {
   await pagina.goto(ruta);
   await pagina.waitForFunction(

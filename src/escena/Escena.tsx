@@ -30,11 +30,22 @@ export function ContenidoEscena({ conEntorno = true }: PropiedadesContenido) {
   );
 }
 
+interface PropiedadesEscena {
+  /** Se llama si el navegador libera la tarjeta gráfica a mitad de visita. */
+  readonly onContextoPerdido?: () => void;
+}
+
 /** Lienzo 3D a pantalla completa. */
-export function Escena() {
+export function Escena({ onContextoPerdido }: PropiedadesEscena) {
   return (
     <Canvas
       className='lienzo'
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener('webglcontextlost', (evento) => {
+          evento.preventDefault();
+          onContextoPerdido?.();
+        });
+      }}
       shadows='percentage'
       camera={{
         fov: 70,
