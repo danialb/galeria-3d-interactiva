@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { TecladoRaton } from '../controles/TecladoRaton.tsx';
 import { ALTURA_OJOS, SALIDA } from '../datos/sala.ts';
+import { Luces } from './Luces.tsx';
 import { Sala } from './Sala.tsx';
 import { Visitante } from './Visitante.tsx';
 
@@ -9,6 +10,7 @@ export function Escena() {
   return (
     <Canvas
       className='lienzo'
+      shadows='percentage'
       camera={{
         fov: 70,
         near: 0.1,
@@ -18,8 +20,7 @@ export function Escena() {
       }}
     >
       <color attach='background' args={['#15130f']} />
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[4, 8, 2]} intensity={1.2} />
+      <Luces />
       <Sala />
       <Visitante />
       <TecladoRaton />
