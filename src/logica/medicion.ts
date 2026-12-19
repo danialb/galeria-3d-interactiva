@@ -9,6 +9,27 @@ export interface ResumenFotogramas {
   readonly segundos: number;
 }
 
+/** Fotogramas guardados: 60 s en una pantalla de 240 Hz. */
+export const MAXIMO_FOTOGRAMAS = 60 * 240;
+
+/**
+ * Añade la duración de un fotograma. El primero tras volver a la pestaña no
+ * cuenta: el navegador no dibuja lo que no se ve, y esa espera no es lentitud.
+ */
+export function anotarFotograma(
+  duraciones: number[],
+  delta: number,
+  trasPausa: boolean,
+): void {
+  if (trasPausa) {
+    return;
+  }
+  duraciones.push(delta);
+  if (duraciones.length > MAXIMO_FOTOGRAMAS) {
+    duraciones.shift();
+  }
+}
+
 /** `duraciones`: segundos que tardó cada fotograma. */
 export function resumirFotogramas(
   duraciones: readonly number[],

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { memoriaTextura, resumirFotogramas } from './medicion.ts';
+import {
+  anotarFotograma,
+  MAXIMO_FOTOGRAMAS,
+  memoriaTextura,
+  resumirFotogramas,
+} from './medicion.ts';
 
 describe('resumen de fotogramas', () => {
   it('60 FPS estables: media y p5 de 60, sin tirones', () => {
@@ -28,6 +33,32 @@ describe('resumen de fotogramas', () => {
       tirones: 0,
       segundos: 0,
     });
+  });
+});
+
+describe('anotar fotogramas', () => {
+  it('cambiar de ventana no baja la media', () => {
+    const duraciones: number[] = [];
+    for (let i = 0; i < 600; i += 1) {
+      anotarFotograma(duraciones, 1 / 60, false);
+    }
+    anotarFotograma(duraciones, 10, true);
+    const r = resumirFotogramas(duraciones);
+    expect(r.media).toBeCloseTo(60);
+    expect(r.tirones).toBe(0);
+  });
+
+  it('un parón con la pestaña a la vista sí cuenta', () => {
+    const duraciones: number[] = [];
+    anotarFotograma(duraciones, 10, false);
+    expect(resumirFotogramas(duraciones).tirones).toBe(1);
+  });
+
+  it('no guarda más del máximo: descarta los más antiguos', () => {
+    const duraciones = Array<number>(MAXIMO_FOTOGRAMAS).fill(1 / 240);
+    anotarFotograma(duraciones, 0.5, false);
+    expect(duraciones).toHaveLength(MAXIMO_FOTOGRAMAS);
+    expect(duraciones.at(-1)).toBe(0.5);
   });
 });
 

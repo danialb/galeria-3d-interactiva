@@ -1,7 +1,7 @@
 import { useFrame, useThree } from '@react-three/fiber';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useVisita } from '../estado/visita.ts';
-import { resumirFotogramas } from '../logica/medicion.ts';
+import { anotarFotograma, resumirFotogramas } from '../logica/medicion.ts';
 
 /** Datos que enseña el modo `?medir`. */
 export interface Medida {
@@ -27,12 +27,23 @@ export function Medidor() {
   const gl = useThree((estado) => estado.gl);
   const duraciones = useRef<number[]>([]);
   const ultimo = useRef(0);
+  const trasPausa = useRef(false);
+
+  useEffect(() => {
+    const alCambiar = () => {
+      if (document.hidden) {
+        trasPausa.current = true;
+      }
+    };
+    document.addEventListener('visibilitychange', alCambiar);
+    return () => {
+      document.removeEventListener('visibilitychange', alCambiar);
+    };
+  }, []);
 
   useFrame((estado, delta) => {
-    duraciones.current.push(delta);
-    if (duraciones.current.length > 6000) {
-      duraciones.current.shift();
-    }
+    anotarFotograma(duraciones.current, delta, trasPausa.current);
+    trasPausa.current = false;
     const ahora = estado.clock.elapsedTime;
     if (ahora - ultimo.current < 1) {
       return;
