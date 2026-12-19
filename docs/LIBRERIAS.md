@@ -5,7 +5,7 @@ Versiones comprobadas el **2026-12-19** en el registro oficial de npm
 encajan entre sí). Node de la máquina virtual: 22.22.1. Gestor: Yarn 1.22, como
 en el portfolio.
 
-Se instalan con versión exacta (`--exact`) en el hito H1. Si al instalar hay una
+Se instalan con versión exacta (`--exact`) en el hito H1 (hecho el 2026-12-19: todas las versiones de esta tabla seguían siendo las últimas, salvo TypeScript, que se queda en la 6.0.3 por G8). `@gltf-transform/*`, `meshoptimizer`, `sharp` y `tsx` se instalan en el hito H9, cuando hagan falta. Si al instalar hay una
 más nueva, se vuelve a comprobar que encaja y se anota aquí.
 
 ## Para la aplicación
@@ -37,6 +37,9 @@ más nueva, se vuelve a comprobar que encaja y se anota aquí.
 | `typescript-eslint`                                  | 8.76.0         | Reglas para TypeScript: `strictTypeChecked` prohíbe `any` y conversiones innecesarias | Admite ESLint 10                                                                                     |
 | `eslint-plugin-react-hooks`                          | 7.1.1          | Avisa del mal uso de los hooks de React                                               | Admite ESLint 10                                                                                     |
 | `globals`                                            | 17.15.0        | Lista de variables del navegador para ESLint                                          | La que pide la configuración plana                                                                   |
+| `@vitest/coverage-v8`                                | 5.1.2          | Medir qué parte de `src/logica/` cubren las pruebas (cobertura)                       | Añadida en H1: la misma versión que Vitest; usa la medición propia de Node (v8)                      |
+| `@testing-library/dom`                               | 10.4.2         | Base de `@testing-library/react`                                                      | Añadida en H1: `@testing-library/react` 16 la pide aparte                                            |
+| `jiti`                                               | 2.7.0          | Que ESLint lea su configuración escrita en TypeScript (`eslint.config.ts`)            | Añadida en H1: ESLint la necesita para los `.ts` (norma 4 de CLAUDE.md)                              |
 | `prettier`                                           | 3.10.3         | Formato uniforme del código y los `.md`                                               | El mismo estilo que el portfolio                                                                     |
 | `husky`, `lint-staged`                               | 9.1.7, 17.7.0  | Revisar y formatear antes de cada commit                                              | Igual que el portfolio                                                                               |
 | `@commitlint/cli`, `@commitlint/config-conventional` | 21.3.0         | Exigir mensajes de commit con prefijo (`feat:`, `docs:`…)                             | Igual que el portfolio                                                                               |

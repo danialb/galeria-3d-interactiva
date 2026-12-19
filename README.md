@@ -9,7 +9,14 @@ Proyecto personal de **Daniel Gallego López** para su portfolio
 
 ## Estado
 
-**Diseño** (paso 11a del portfolio). Todavía no hay código de la aplicación.
+**Primera versión en construcción** (paso 11b del portfolio).
+
+```bash
+yarn install
+yarn dev          # servidor de desarrollo
+yarn check        # tipos, ESLint, formato, pruebas y compilación
+yarn build && yarn preview --host 0.0.0.0 --port 4173
+```
 
 | Documento                                    | Qué cuenta                                        |
 | -------------------------------------------- | ------------------------------------------------- |
