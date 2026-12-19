@@ -7,10 +7,19 @@ import { defineConfig } from 'vitest/config';
  */
 export default defineConfig({
   plugins: [react()],
+  // Las librerías de Fiber publican módulos ES en `module`: se prefieren a
+  // los de `require` para cargar un solo Three.js, el de módulos ES.
+  resolve: { mainFields: ['module', 'main'] },
+  environments: {
+    ssr: { resolve: { mainFields: ['module', 'main'] } },
+  },
   test: {
     environment: 'happy-dom',
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['src/pruebas/preparar.ts'],
+    // Vite procesa las librerías de Fiber (en vez de pasarlas a Node), para
+    // que lean el campo `module` de arriba.
+    server: { deps: { inline: [/@react-three/] } },
     coverage: {
       provider: 'v8',
       include: ['src/logica/**/*.ts'],

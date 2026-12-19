@@ -1,9 +1,11 @@
+import { Escena } from './escena/Escena.tsx';
+
 /** Elige la vista según el ancla de la dirección (G11). */
 export function App() {
   return (
-    <main className='portada'>
-      <h1>Galería 3D interactiva</h1>
-      <p>Un museo virtual que se recorre en primera persona.</p>
+    <main className='visita'>
+      <h1 className='solo-lectores'>Galería 3D interactiva</h1>
+      <Escena />
     </main>
   );
 }
