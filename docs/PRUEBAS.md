@@ -56,7 +56,7 @@ GitHub Actions, cuando exista el repositorio en GitHub: tipos, ESLint, formato,
 Vitest y `vite build`; Playwright sin capturas (dependen de la máquina), igual
 que el portfolio.
 
-**Preparado el 2026-12-19 (paso 11c):** `.github/workflows/comprobar.yml` (G36). Se pondrá en marcha al subir el repositorio; entonces, comprobar con `gh run list -L 3` que sale en verde.
+**Preparado el 2026-12-19 (paso 11c):** `.github/workflows/comprobar.yml` (G36). En verde desde el 2026-12-19 (G38). Tras cada subida, comprobarlo con `gh run list -L 3`.
 
 ## 5. A mano (el usuario)
 

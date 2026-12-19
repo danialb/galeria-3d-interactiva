@@ -39,9 +39,10 @@ en [`docs/`](docs/ARQUITECTURA.md).
   propio commit aquí** (código y documentación juntos, nombrando el paso:
   `feat(sala): colisiones con las paredes (paso 11b, tarea 1)`) y, en el
   portfolio, marcar la casilla y actualizar `HANDOFF.md` con otro commit.
-- Subir los commits: el portfolio, con `git push origin main`. La galería **aún
-  no tiene repositorio en GitHub** (lo crea el usuario): mientras tanto, sus
-  commits se quedan en local.
+- Subir los commits de los dos repositorios con `git push origin main`. El de la
+  galería es **público** (https://github.com/danialb/galeria-3d-interactiva, G38):
+  nada de datos personales, y los commits llevan la dirección anónima de GitHub.
+  Después, comprobar con `gh run list -L 3` que sale en verde.
 - Un hito de [`docs/HITOS.md`](docs/HITOS.md) por commit, sin mezclar.
 - La lógica (movimiento, colisiones, proximidad, calidad) va en `src/logica/`
   como funciones puras, con sus pruebas. Los componentes solo la usan.

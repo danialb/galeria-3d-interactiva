@@ -18,7 +18,7 @@ pruebas. Cada uno dice en qué paso del portfolio cae.
 | H10  | 11c  | Sonido: ambiente, música posicional y pasos, apagado hasta que se active                             | Prueba del botón; se oye al pulsar                                      |
 | H11  | 11c  | Español e inglés                                                                                     | Prueba de claves iguales; e2e en los dos idiomas                        |
 | H12  | 11c  | Medir memoria, peso y fotogramas (`?medir`), antes y después                                         | Tabla rellena en [OBJETIVOS.md](OBJETIVOS.md)                           |
-| H13  | 11c  | Integración continua en GitHub                                                                       | En verde (necesita el repositorio en GitHub)                            |
+| H13  | 11c  | Integración continua en GitHub                                                                       | ✅ En verde el 2026-12-19 (G38)                                         |
 | H14  | 11d  | Publicar gratis y enlazar desde el portfolio (ficha con `status` y demo reales)                      | Lo decide y publica el usuario                                          |
 
 **Hechos el 2026-12-19 (paso 11b):** H1 a H7, un commit cada uno (ver `git log`).

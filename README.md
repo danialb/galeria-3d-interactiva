@@ -9,7 +9,7 @@ Proyecto personal de **Daniel Gallego López** para su portfolio
 
 ## Estado
 
-**Primera versión en construcción** (paso 11b del portfolio).
+Primera versión completa y en verde en GitHub Actions. Falta publicar la web.
 
 Controles: `W` `A` `S` `D` o flechas para andar, `Q` y `E` (o flechas laterales) para girar, clic en la sala y ratón para mirar. En el móvil, joystick a la izquierda y arrastrar a la derecha. Con `?pruebas` en la dirección, el estado queda en `window.galeria` para las pruebas (G13).
 
