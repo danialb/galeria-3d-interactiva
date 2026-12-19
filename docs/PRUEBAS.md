@@ -61,3 +61,28 @@ que el portfolio.
 - Una vuelta completa a la sala sin atravesar paredes (paso 11b).
 - Fotogramas por segundo en su móvil con `?medir` (paso 11c), anotados en
   [OBJETIVOS.md](OBJETIVOS.md).
+
+## Estado (paso 11b, 2026-12-19)
+
+`yarn test` (Vitest, mide la cobertura y falla por debajo del 90 % de líneas de
+`src/logica/`; hoy 99 %) y `yarn test:e2e` (Playwright, Chrome del sistema).
+
+| Fichero                                                         | Qué prueba                                                                        |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `src/logica/movimiento.test.ts`                                 | Velocidad por segundo, diagonal, paso lateral, giro con teclado y ratón, límites  |
+| `src/logica/colisiones.test.ts`                                 | Pared, deslizamiento, túnel, esquinas, salir de dentro, no quedar atrapado        |
+| `src/logica/vuelta.test.ts`                                     | Vuelta completa por la U con piloto automático; el atajo por el tabique no existe |
+| `src/logica/proximidad.test.ts`                                 | Obra cercana, de espaldas, detrás de la pared, la más cercana, margen             |
+| `src/logica/joystick.test.ts`, `teclado.test.ts`                | Joystick (zona muerta, intensidad, recorte) y teclas                              |
+| `src/logica/webgl.test.ts`, `vistas.test.ts`                    | Sin WebGL 2, error al crear el contexto; vistas por ancla; porcentaje             |
+| `src/datos/sala.test.ts`, `obras.test.ts`                       | Plano coherente; obras completas; cada fichero de `public/` con su licencia       |
+| `src/escena/Sala.test.tsx`, `Luces.test.tsx`, `Escena.test.tsx` | **Arranque** con el renderizador de Fiber: sala, 8 obras, focos y sombras         |
+| `src/App.test.tsx`, `interfaz/*.test.tsx`                       | Portada, carga diferida, sin WebGL, lista; ficha (Escape, botón); barra           |
+| `e2e/arranque.spec.ts`                                          | Portada → «Entrar» → barra → sala → «Salir», sin errores; lista sin 3D            |
+| `e2e/recorrido.spec.ts`, `vuelta.spec.ts`                       | Teclado sin salir de la sala; vuelta completa sin cruzar el tabique               |
+| `e2e/obras.spec.ts`                                             | Ficha al mirar un cuadro de cerca; Escape la cierra                               |
+| `e2e/tactil.spec.ts`                                            | Pixel 7 simulado: joystick y arrastrar para mirar (toques por CDP)                |
+| `e2e/sin-webgl.spec.ts`                                         | Sin WebGL: mensaje, lista y sin descargar la escena                               |
+
+Quedan para el paso 11c: axe en la lista (H8), idiomas (H11) y peso con la red
+limitada (H12).

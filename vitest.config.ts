@@ -22,6 +22,8 @@ export default defineConfig({
     server: { deps: { inline: [/@react-three/] } },
     coverage: {
       provider: 'v8',
+      // `yarn test` mide la cobertura y falla si baja del mínimo.
+      reporter: ['text-summary'],
       include: ['src/logica/**/*.ts'],
       exclude: ['src/**/*.test.ts'],
       thresholds: { lines: 90 },
