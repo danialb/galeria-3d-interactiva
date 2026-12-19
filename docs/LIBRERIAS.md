@@ -5,7 +5,7 @@ Versiones comprobadas el **2026-12-19** en el registro oficial de npm
 encajan entre sí). Node de la máquina virtual: 22.22.1. Gestor: Yarn 1.22, como
 en el portfolio.
 
-Se instalan con versión exacta (`--exact`) en el hito H1 (hecho el 2026-12-19: todas las versiones de esta tabla seguían siendo las últimas, salvo TypeScript, que se queda en la 6.0.3 por G8). `@gltf-transform/*`, `meshoptimizer`, `sharp` y `tsx` se instalan en el hito H9, cuando hagan falta. Si al instalar hay una
+Se instalan con versión exacta (`--exact`) en el hito H1 (hecho el 2026-12-19: todas las versiones de esta tabla seguían siendo las últimas, salvo TypeScript, que se queda en la 6.0.3 por G8). `sharp` 0.35.6 y `tsx` 4.23.16 se instalaron en el paso 11b para preparar los cuadros (G16); `@gltf-transform/*` y `meshoptimizer` se instalan en el hito H9. `@types/node` 22.20.8 (tipos de Node 22, la versión de la máquina) se añadió en H3 para `playwright.config.ts` y los scripts. Si al instalar hay una
 más nueva, se vuelve a comprobar que encaja y se anota aquí.
 
 ## Para la aplicación

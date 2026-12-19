@@ -21,6 +21,7 @@
     "test:e2e": "yarn build && playwright test",
     "test:e2e:rapido": "playwright test",
     "comprobar": "yarn typecheck && yarn lint && yarn format:check && yarn test && yarn build",
+    "recursos:cuadros": "tsx scripts/preparar-cuadros.ts",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -60,6 +61,8 @@
     "jiti": "2.7.0",
     "lint-staged": "17.7.0",
     "prettier": "3.10.3",
+    "sharp": "0.35.6",
+    "tsx": "4.23.16",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
     "vite": "8.4.4",

@@ -1,11 +1,36 @@
 import { Canvas } from '@react-three/fiber';
 import { TecladoRaton } from '../controles/TecladoRaton.tsx';
+import { OBRAS_COLOCADAS } from '../datos/colocacion.ts';
 import { ALTURA_OJOS, SALIDA } from '../datos/sala.ts';
 import { Luces } from './Luces.tsx';
+import { Obra } from './Obra.tsx';
 import { Sala } from './Sala.tsx';
 import { Visitante } from './Visitante.tsx';
 
-/** Lienzo 3D a pantalla completa con la sala y el visitante. */
+interface PropiedadesContenido {
+  /** Ver `Luces`: las pruebas sin tarjeta gráfica lo apagan. */
+  readonly conEntorno?: boolean;
+}
+
+/** Todo lo que va dentro del lienzo: sala, obras, luces y visitante. */
+export function ContenidoEscena({ conEntorno = true }: PropiedadesContenido) {
+  return (
+    <>
+      <color attach='background' args={['#15130f']} />
+      <Luces conEntorno={conEntorno} />
+      <Sala
+        renderHueco={(hueco) => {
+          const colocada = OBRAS_COLOCADAS.find((c) => c.hueco.id === hueco.id);
+          return colocada ? <Obra {...colocada} /> : null;
+        }}
+      />
+      <Visitante />
+      <TecladoRaton />
+    </>
+  );
+}
+
+/** Lienzo 3D a pantalla completa. */
 export function Escena() {
   return (
     <Canvas
@@ -19,11 +44,7 @@ export function Escena() {
         rotation: [0, SALIDA.guinada, 0],
       }}
     >
-      <color attach='background' args={['#15130f']} />
-      <Luces />
-      <Sala />
-      <Visitante />
-      <TecladoRaton />
+      <ContenidoEscena />
     </Canvas>
   );
 }

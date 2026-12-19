@@ -8,6 +8,7 @@ import {
   SALIDA,
 } from '../datos/sala.ts';
 import { useVisita } from '../estado/visita.ts';
+import { OBRAS_EN_PARED } from '../datos/colocacion.ts';
 import { moverConColisiones } from '../logica/colisiones.ts';
 import type { Punto } from '../logica/geometria.ts';
 import {
@@ -16,6 +17,7 @@ import {
   girarMirada,
   type Orientacion,
 } from '../logica/movimiento.ts';
+import { elegirObraCercana } from '../logica/proximidad.ts';
 import { combinarEntradas, entradaDesdeTeclas } from '../logica/teclado.ts';
 
 /** Radianes por píxel de ratón o dedo. */
@@ -90,7 +92,17 @@ export function Visitante() {
     ) {
       posicion.current = nuevaPosicion;
       orientacion.current = nuevaOrientacion;
-      useVisita.getState().colocar(nuevaPosicion, nuevaOrientacion);
+      const estadoVisita = useVisita.getState();
+      estadoVisita.colocar(nuevaPosicion, nuevaOrientacion);
+      const cercana = elegirObraCercana(
+        nuevaPosicion,
+        nuevaOrientacion.guinada,
+        OBRAS_EN_PARED,
+        estadoVisita.obraCercana,
+      );
+      if (cercana !== estadoVisita.obraCercana) {
+        estadoVisita.elegirObraCercana(cercana);
+      }
     }
   });
 

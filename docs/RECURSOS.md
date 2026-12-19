@@ -72,6 +72,13 @@ españoles (Goya y El Greco, que trabajó en Toledo).
 Los textos de cada ficha (2 o 3 frases por idioma) los redacta Claude a partir
 de la página del Met y quedan **por revisar** por el usuario.
 
+**Descargados el 2026-12-19** (paso 11b) con `yarn recursos:cuadros`
+(`scripts/preparar-cuadros.ts`): la API devolvió `isPublicDomain: true` para
+los 8 y la imagen `primaryImage` se bajó de `images.metmuseum.org` sin
+problemas. Originales en `recursos-originales/cuadros/` (30 MB, fuera de git);
+en `public/obras/`, JPEG a 512 px por el lado largo: 254 KB los 8.
+Están en `src/datos/obras.ts` y `src/datos/recursos.ts`.
+
 ## Sonidos
 
 | Uso                                     | Recurso                                        | Autor              | Licencia | Duración | Enlace                                                         |
