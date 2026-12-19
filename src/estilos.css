@@ -70,3 +70,41 @@ kbd {
     display: block;
   }
 }
+
+/* Controles táctiles: solo reciben toques en pantallas táctiles. */
+.tactil {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.tactil-joystick,
+.tactil-mirada {
+  flex: 1;
+  touch-action: none;
+  user-select: none;
+}
+
+@media (pointer: coarse) {
+  .tactil-joystick,
+  .tactil-mirada {
+    pointer-events: auto;
+  }
+}
+
+.joystick-base {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgb(255 255 255 / 0.45);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.25);
+}
+
+.joystick-mando {
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.7);
+}

@@ -1,3 +1,4 @@
+import { Tactil } from './controles/Tactil.tsx';
 import { Escena } from './escena/Escena.tsx';
 import { Ayuda } from './interfaz/Ayuda.tsx';
 
@@ -7,6 +8,7 @@ export function App() {
     <main className='visita'>
       <h1 className='solo-lectores'>Galería 3D interactiva</h1>
       <Escena />
+      <Tactil />
       <Ayuda />
     </main>
   );

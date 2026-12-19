@@ -36,8 +36,18 @@ export default defineConfig({
   projects: [
     {
       name: 'escritorio',
+      testIgnore: /tactil/,
       use: {
         ...devices['Desktop Chrome'],
+        launchOptions: { executablePath: CHROME, args: WEBGL_POR_SOFTWARE },
+      },
+    },
+    {
+      // Móvil simulado (Pixel 7 de Playwright) para los controles táctiles.
+      name: 'movil',
+      testMatch: /tactil/,
+      use: {
+        ...devices['Pixel 7'],
         launchOptions: { executablePath: CHROME, args: WEBGL_POR_SOFTWARE },
       },
     },
